@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thiệp chúc mừng ✨</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1b1140;
+      --card:#0f1733cc;
+      --text:#f6f7ff;
+      --muted:#c8c9ffcc;
+      --accent:#ff4d87;
+      --accent2:#ff7ab6;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      min-height:100vh;
+      overflow:hidden;
+      background: radial-gradient(1200px 800px at 20% 10%, #2b2b85 0%, transparent 55%),
+                  radial-gradient(900px 700px at 80% 20%, #7a1a6a 0%, transparent 60%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+    }
+
+    /* Heart canvas layer */
+    #hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    /* Main layout */
+    .wrap{
+      position:relative;
+      z-index:2;
+      height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .card{
+      width:min(920px, 92vw);
+      height:min(560px, 80vh);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+    }
+
+    @media (max-width: 860px){
+      .card{ grid-template-columns: 1fr; height:min(640px, 86vh); }
+      .side{ display:none; }
+    }
+
+    .main{
+      padding:28px 26px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .topline{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .badge{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      letter-spacing:.3px;
+      user-select:none;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(20px, 3.2vw, 34px);
+      line-height:1.15;
+      letter-spacing:.2px;
+    }
+
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .stage{
+      margin-top:10px;
+      padding:18px 18px 16px;
+      border-radius: 18px;
+      background: rgba(10,12,25,.55);
+      border:1px solid rgba(255,255,255,.12);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .stage:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 180px at 20% 0%, rgba(255,77,135,.25), transparent 55%),
+                  radial-gradient(360px 220px at 90% 10%, rgba(255,122,182,.22), transparent 55%);
+      filter: blur(0px);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .stage > *{ position:relative; z-index:1; }
+
+    .layerTitle{
+      margin:0 0 8px 0;
+      font-size: 14px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      color:#ffd3e2;
+      opacity:.95;
+    }
+
+    .message{
+      margin:0;
+      font-size: clamp(16px, 2.3vw, 22px);
+      line-height:1.55;
+      white-space:pre-wrap;
+    }
+
+    .controls{
+      margin-top:auto;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      padding-top:10px;
+    }
+
+    .btns{display:flex; gap:10px; flex-wrap:wrap;}
+    button{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight:600;
+      letter-spacing:.2px;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+    }
+    button:hover{ background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.26); }
+    button:active{ transform: translateY(1px); }
+
+    .primary{
+      background: linear-gradient(135deg, rgba(255,77,135,.95), rgba(255,122,182,.9));
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 12px 30px rgba(255,77,135,.18);
+    }
+    .primary:hover{ filter: brightness(1.03); }
+
+    .progress{
+      display:flex; align-items:center; gap:10px;
+      color: var(--muted);
+      font-size:13px;
+      user-select:none;
+    }
+    .dots{
+      display:flex; gap:6px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .dot.active{
+      background: rgba(255,77,135,.95);
+      border-color: rgba(255,77,135,.95);
+      box-shadow: 0 0 0 6px rgba(255,77,135,.15);
+    }
+
+    .side{
+      padding:26px;
+      border-left:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(420px 360px at 20% 20%, rgba(255,77,135,.22), transparent 60%),
+        radial-gradient(420px 360px at 80% 30%, rgba(255,122,182,.18), transparent 60%),
+        rgba(10,12,25,.25);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .mini{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding:14px 14px;
+    }
+    .mini h3{
+      margin:0 0 8px 0;
+      font-size:13px;
+      color:#ffe2ee;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+    }
+    .mini p{
+      margin:0;
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .kbd{
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      font-size:12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="hearts"></canvas>
+
+  <div class="wrap">
+    <div class="card" role="application" aria-label="Thiệp chúc mừng nhiều tầng">
+      <div class="main">
+        <div class="topline">
+          <div class="badge" id="toLine">Gửi đến: <b>Người bạn thương</b></div>
+          <div class="badge" id="dateLine"></div>
+        </div>
+
+        <h1 id="title"></h1>
+        <p class="subtitle" id="subtitle"></p>
+
+        <div class="stage" aria-live="polite">
+          <div class="layerTitle" id="layerTitle"></div>
+          <p class="message" id="message"></p>
+        </div>
+
+        <div class="controls">
+          <div class="btns">
+            <button id="prevBtn">⬅️ Tầng trước</button>
+            <button class="primary" id="nextBtn">Tầng tiếp ➡️</button>
+            <button id="shareBtn">📤 Chia sẻ</button>
+          </div>
+          <div class="progress">
+            <span id="counter"></span>
+            <span class="dots" id="dots"></span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="mini">
+          <h3>Custom nhanh</h3>
+          <p>
+            Sửa mảng <span class="kbd">layers</span> trong code để đổi lời chúc từng tầng.<br/>
+            Có thể truyền tên/tiêu đề qua URL: <span class="kbd">?to=Mai&amp;title=Happy%20Day</span>
+          </p>
+        </div>
+        <div class="mini">
+          <h3>Phím tắt</h3>
+          <p>
+            <span class="kbd">←</span> / <span class="kbd">→</span> để chuyển tầng.<br/>
+            <span class="kbd">Space</span> để “thả tim” mạnh hơn.
+          </p>
+        </div>
+        <div class="mini">
+          <h3>Gợi ý chia sẻ</h3>
+          <p>
+            Up lên GitHub Pages / Netlify / Vercel để có link gửi.<br/>
+            Nếu chưa up, nút “Chia sẻ” sẽ copy link hiện tại.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // ====== 1) CUSTOM NỘI DUNG TỪNG TẦNG Ở ĐÂY ======
+    const layers = [
+      {
+        title: "Tầng 1 · Mở thiệp",
+        message: "Chào bạn ✨\nHôm nay mình có một điều nhỏ xíu muốn gửi đến bạn…"
+      },
+      {
+        title: "Tầng 2 · Lời chúc",
+        message: "Chúc bạn luôn vui vẻ, bình an,\nvà gặp thật nhiều điều dễ thương mỗi ngày 💗"
+      },
+      {
+        title: "Tầng 3 · Điều đặc biệt",
+        message: "Nếu có lúc mệt,\nhãy nhớ bạn vẫn luôn tuyệt vời theo cách riêng của bạn."
+      },
+      {
+        title: "Tầng 4 · Kết",
+        message: "Cảm ơn vì đã xuất hiện trong cuộc đời này.\nMình thương bạn nhiều ❤️"
+      }
+    ];
+
+    // ====== 2) Cho phép custom bằng URL query: ?to=...&title=...&sub=...
+    const qs = new URLSearchParams(location.search);
+    const to = qs.get("to") || "Người bạn thương";
+    const customTitle = qs.get("title") || "Thiệp chúc mừng dành cho bạn";
+    const customSub = qs.get("sub") || "Bấm “Tầng tiếp” để mở từng lớp lời chúc ✨";
+
+    // ====== UI elements
+    const el = (id) => document.getElementById(id);
+    el("toLine").innerHTML = `Gửi đến: <b>${escapeHtml(to)}</b>`;
+    el("title").textContent = customTitle;
+    el("subtitle").textContent = customSub;
+    el("dateLine").textContent = new Date().toLocaleDateString("vi-VN", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+
+    let idx = 0;
+    function render(){
+      const L = layers[idx];
+      el("layerTitle").textContent = L.title;
+      el("message").textContent = L.message;
+      el("counter").textContent = `${idx+1}/${layers.length}`;
+      renderDots();
+      el("prevBtn").disabled = (idx === 0);
+      el("nextBtn").textContent = (idx === layers.length-1) ? "Xem lại từ đầu 🔁" : "Tầng tiếp ➡️";
+    }
+    function renderDots(){
+      const dots = el("dots");
+      dots.innerHTML = "";
+      for(let i=0;i<layers.length;i++){
+        const d = document.createElement("span");
+        d.className = "dot" + (i===idx ? " active": "");
+        dots.appendChild(d);
+      }
+    }
+
+    el("prevBtn").addEventListener("click", () => { idx = Math.max(0, idx-1); burst(18); render(); });
+    el("nextBtn").addEventListener("click", () => {
+      if(idx === layers.length-1){ idx = 0; } else { idx++; }
+      burst(26);
+      render();
+    });
+
+    el("shareBtn").addEventListener("click", async () => {
+      // Ưu tiên Web Share API trên mobile; fallback copy link
+      const url = location.href;
+      const data = { title: customTitle, text: `Thiệp gửi đến ${to} 💗`, url };
+      try{
+        if(navigator.share){
+          await navigator.share(data);
+        }else{
+          await navigator.clipboard.writeText(url);
+          toast("Đã copy link thiệp!");
+        }
+      }catch(e){
+        // user cancel is ok
+        if(!navigator.share){
+          toast("Không thể chia sẻ, nhưng bạn có thể copy URL trên thanh địa chỉ.");
+        }
+      }
+    });
+
+    // Keyboard navigation
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "ArrowRight"){ el("nextBtn").click(); }
+      if(e.key === "ArrowLeft"){ el("prevBtn").click(); }
+      if(e.key === " "){ e.preventDefault(); burst(40); }
+    });
+
+    // ====== 3) HIỆU ỨNG TRÁI TIM (canvas particles) ======
+    const canvas = document.getElementById("hearts");
+    const ctx = canvas.getContext("2d");
+    let W=0,H=0, DPR=1;
+
+    function resize(){
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = canvas.width  = Math.floor(innerWidth * DPR);
+      H = canvas.height = Math.floor(innerHeight * DPR);
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+    }
+    addEventListener("resize", resize, {passive:true});
+    resize();
+
+    const hearts = [];
+    function rand(a,b){ return a + Math.random()*(b-a); }
+
+    function makeHeart(x,y,boost=false){
+      return {
+        x, y,
+        vx: rand(-.25,.25) * (boost? 2.0: 1.0),
+        vy: rand(-1.25,-.55) * (boost? 1.25: 1.0),
+        s: rand(10,22) * DPR * (boost? 1.15: 1.0),
+        rot: rand(-0.6,0.6),
+        vr: rand(-0.01,0.01),
+        a: rand(0.55,0.95),
+        life: rand(130,220)
+      };
+    }
+
+    function burst(n=22){
+      // burst near bottom center
+      const x = (innerWidth/2) * DPR;
+      const y = (innerHeight*0.78) * DPR;
+      for(let i=0;i<n;i++){
+        hearts.push(makeHeart(x + rand(-120,120)*DPR, y + rand(-30,30)*DPR, true));
+      }
+    }
+
+    // Ambient hearts
+    let t = 0;
+    function tick(){
+      t++;
+      // spawn gently
+      if(hearts.length < 180 && t % 6 === 0){
+        const x = rand(0, innerWidth) * DPR;
+        const y = (innerHeight + 20) * DPR;
+        hearts.push(makeHeart(x,y,false));
+      }
+
+      ctx.clearRect(0,0,W,H);
+
+      for(let i=hearts.length-1;i>=0;i--){
+        const p = hearts[i];
+        p.x += p.vx * DPR * 3.2;
+        p.y += p.vy * DPR * 3.2;
+        p.rot += p.vr * DPR * 3.2;
+        p.a *= 0.996;
+        p.life -= 1;
+
+        drawHeart(p.x, p.y, p.s, p.rot, p.a);
+
+        if(p.y < -60*DPR || p.a < 0.03 || p.life <= 0){
+          hearts.splice(i,1);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function drawHeart(x,y,size,rot,alpha){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+
+      // gradient fill
+      const g = ctx.createLinearGradient(-size, -size, size, size);
+      g.addColorStop(0, "rgba(255,77,135,0.95)");
+      g.addColorStop(1, "rgba(255,122,182,0.9)");
+      ctx.fillStyle = g;
+
+      const s = size;
+      ctx.beginPath();
+      // parametric-ish heart shape with bezier
+      ctx.moveTo(0, s*0.35);
+      ctx.bezierCurveTo(s*0.55, -s*0.05, s*0.90, s*0.55, 0, s);
+      ctx.bezierCurveTo(-s*0.90, s*0.55, -s*0.55, -s*0.05, 0, s*0.35);
+      ctx.closePath();
+      ctx.fill();
+
+      // soft glow
+      ctx.shadowColor = "rgba(255,77,135,0.45)";
+      ctx.shadowBlur = 16 * DPR;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Toast (tiny helper)
+    let toastTimer = null;
+    function toast(msg){
+      let div = document.getElementById("__toast");
+      if(!div){
+        div = document.createElement("div");
+        div.id="__toast";
+        div.style.cssText = `
+          position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+          background:rgba(15,23,51,.92); border:1px solid rgba(255,255,255,.18);
+          color:#fff; padding:10px 14px; border-radius:999px; z-index:9999;
+          box-shadow: 0 18px 50px rgba(0,0,0,.45);
+          font: 600 13px/1.2 ui-sans-serif,system-ui;
+          backdrop-filter: blur(10px);
+        `;
+        document.body.appendChild(div);
+      }
+      div.textContent = msg;
+      div.style.opacity = "1";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>{ div.style.opacity="0"; }, 1800);
+    }
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[s]));
+    }
+
+    // initial
+    render();
+    burst(28);
+    tick();
+  </script>
+</body>
+</html>
